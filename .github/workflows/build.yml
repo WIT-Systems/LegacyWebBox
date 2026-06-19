@@ -18,7 +18,7 @@ jobs:
 
     - name: Compile Standalone Executable
       run: |
-        csc.exe /target:winexe /r:Microsoft.VisualBasic.dll /out:LegacyWebBox.exe Program.cs
+        C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /r:Microsoft.VisualBasic.dll /out:LegacyWebBox.exe Program.cs
 
     - name: Upload Binary to Release
       uses: softprops/action-gh-release@v2
