@@ -1,0 +1,28 @@
+name: Build and Release LegacyWebBox
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v2
+
+    - name: Compile Standalone Executable
+      run: |
+        csc.exe /target:winexe /r:Microsoft.VisualBasic.dll /out:LegacyWebBox.exe Program.cs
+
+    - name: Upload Binary to Release
+      uses: softprops/action-gh-release@v2
+      with:
+        files: LegacyWebBox.exe
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
