@@ -7,8 +7,8 @@ public class Program {
     public static void Main() {
         string ipAddress = Interaction.InputBox(
             "Enter the IP address or URL of the legacy device:", 
-            "Legacy Web Box Connection", 
-            "192.168.1.254"
+            "LegacyWebBox Connection", 
+            ""
         );
 
         if (string.IsNullOrWhiteSpace(ipAddress)) {
@@ -21,7 +21,7 @@ public class Program {
         }
 
         Form f = new Form { 
-            Text = "Legacy Web Box - " + ipAddress, 
+            Text = "LegacyWebBox - " + ipAddress, 
             Width = 1200, 
             Height = 800,
             StartPosition = FormStartPosition.CenterScreen
