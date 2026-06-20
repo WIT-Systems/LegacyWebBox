@@ -46,7 +46,6 @@ public class Program {
 
             Process p = Process.Start(psi);
 
-            // Wait a moment for wscript to read the file then delete it
             System.Threading.Thread.Sleep(2000);
             try { File.Delete(tmpPath); } catch { }
 
